@@ -2,7 +2,6 @@ package gonecsvc
 
 import (
 	"bytes"
-	"fmt"
 	"io"
 	"io/ioutil"
 	"log"
@@ -240,7 +239,7 @@ func (x *VMGonecInterpreterService) handlerAPI(w http.ResponseWriter, r *http.Re
 }
 
 func (x *VMGonecInterpreterService) handlerIndex(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprint(w, indexPage)
+	io.WriteString(w, indexPage)
 }
 
 func (x *VMGonecInterpreterService) parseAndRun(r io.Reader, w io.Writer, env *core.Env) (err error) {

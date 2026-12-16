@@ -139,7 +139,6 @@ func Run(stmts binstmt.BinCode, env *core.Env) (retval core.VMValuer, reterr err
 					rets.Append(rv)
 					return nil
 				}
-				return nil
 			}
 			return errors.New("Должен быть параметр-строка")
 		}))

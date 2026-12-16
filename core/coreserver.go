@@ -145,15 +145,20 @@ func (x *VMServer) Open(proto, addr string, maxconn int, handler VMFunc, data VM
 				})
 			}
 		}
+		// привязываем слушатель синхронно: к моменту возврата из Open порт уже занят
+		// (как в tcp-кейсе) — иначе клиент может стучаться в ещё не поднятый порт
+		ln, lerr := net.Listen("tcp", addr)
+		if lerr != nil {
+			return lerr
+		}
 		x.srv = &http.Server{
-			Addr:    addr,
 			Handler: x.mux,
 		}
 		go x.healthSender()
-		go func(s *http.Server) {
-			err := s.ListenAndServe()
+		go func(s *http.Server, l net.Listener) {
+			err := s.Serve(l)
 			x.done <- err
-		}(x.srv)
+		}(x.srv, ln)
 
 	default:
 		return VMErrorIncorrectProtocol

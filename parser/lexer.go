@@ -554,7 +554,6 @@ func (s *Scanner) scanRawString() (string, error) {
 		s.next()
 		if s.peek() == EOF {
 			return "", errors.New("неожиданный EOF")
-			break
 		}
 		if s.peek() == '`' {
 			s.next()

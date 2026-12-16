@@ -66,7 +66,7 @@ func WriteBinCode(w io.Writer, v BinCode) error {
 	enc := gob.NewEncoder(zw)
 
 	// так же сохраняем уникальные имена
-	if err := enc.Encode(*names.UniqueNames); err != nil {
+	if err := enc.Encode(names.UniqueNames); err != nil {
 		return err
 	}
 

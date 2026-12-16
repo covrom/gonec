@@ -24,7 +24,7 @@ var (
 // NewStringError makes error interface with message.
 func NewStringError(pos posit.Pos, err string) error {
 	if pos == nil {
-		return &Error{Message: err, Pos: posit.Position{1, 1}}
+		return &Error{Message: err, Pos: posit.Position{Line: 1, Column: 1}}
 	}
 	return &Error{Message: err, Pos: pos.Position()}
 }
