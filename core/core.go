@@ -375,6 +375,20 @@ func Import(env *Env) *Env {
 	env.DefineTypeStruct("сервер", &VMServer{})
 	env.DefineTypeStruct("клиент", &VMClient{})
 
+	// интерфейс tview: объекты для создания консольного интерфейса
+	env.DefineTypeStruct("приложение", &VMApplication{})
+	env.DefineTypeStruct("текст", &VMTextView{})
+	env.DefineTypeStruct("ввод", &VMInputField{})
+	env.DefineTypeStruct("кнопка", &VMButton{})
+	env.DefineTypeStruct("таблица", &VMTableWidget{})
+	env.DefineTypeStruct("список", &VMList{})
+	env.DefineTypeStruct("чекбокс", &VMCheckbox{})
+	env.DefineTypeStruct("выпадающий", &VMChoice{})
+	env.DefineTypeStruct("гибкий", &VMFlex{})
+	env.DefineTypeStruct("сетка", &VMGrid{})
+	env.DefineTypeStruct("страницы", &VMPages{})
+	env.DefineTypeStruct("форма", &VMForm{})
+
 	env.DefineTypeStruct("таблицазначений", &VMTable{})
 	env.DefineTypeStruct("колонкатаблицызначений", &VMTableColumn{})
 	env.DefineTypeStruct("коллекцияколоноктаблицызначений", &VMTableColumns{})
