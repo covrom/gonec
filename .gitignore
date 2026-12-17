@@ -17,6 +17,10 @@ debug
 gonec
 y.output
 
+# артефакты профилирования (pprof-снимки веб-режима)
+cpu.pdf
+mem.pdf
+
 test.db
 todo.db
 todo.db.lock

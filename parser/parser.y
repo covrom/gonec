@@ -402,12 +402,12 @@ expr :
 	}
 	| FUNC '(' expr_idents ')' opt_terms compstmt '}'
 	{
-		$$ = &ast.FuncExpr{Name:names.UniqueNames.Set("<анонимная функция>"), Args: $3, Stmts: $6}
+		$$ = &ast.FuncExpr{Name: 0, Args: $3, Stmts: $6}
 		$$.SetPosition($1.Position())
 	}
 	| FUNC '(' IDENT VARARG ')' opt_terms compstmt '}'
 	{
-		$$ = &ast.FuncExpr{Name:names.UniqueNames.Set("<анонимная функция>"), Args: []int{names.UniqueNames.Set($3.Lit)}, Stmts: $7, VarArg: true}
+		$$ = &ast.FuncExpr{Name: 0, Args: []int{names.UniqueNames.Set($3.Lit)}, Stmts: $7, VarArg: true}
 		$$.SetPosition($1.Position())
 	}
 	| FUNC IDENT '(' expr_idents ')' opt_terms compstmt '}'

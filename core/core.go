@@ -397,6 +397,9 @@ func Import(env *Env) *Env {
 	//////////////////
 	env.DefineTypeStruct("__функциональнаяструктуратест__", &TttStructTest{})
 
+	// ИИ-агенты на базе Google ADK Go
+	importAgent(env)
+
 	env.DefineS("__дамп__", VMFunc(func(args VMSlice, rets *VMSlice, envout *(*Env)) error {
 		*envout = env
 		env.Dump()

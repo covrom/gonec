@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"sort"
 	"sync"
+	"sync/atomic"
 
 	"github.com/covrom/gonec/names"
 )
@@ -90,6 +91,16 @@ type Env struct {
 	lastval      VMValuer
 	builtsLoaded bool
 	Valid        bool
+	// refs — счётчик ссылок: 1 на вызов функции + по одной на горутину,
+	// запущенную через старт в этом окружении; окружение уничтожается
+	// только когда счётчик доходит до нуля
+	refs int32
+}
+
+// AddRef увеличивает счётчик ссылок (защита окружения от уничтожения,
+// пока в нём работает горутина, запущенная через старт)
+func (e *Env) AddRef() {
+	atomic.AddInt32(&e.refs, 1)
 }
 
 func (e *Env) vmval() {} // нужно для того, чтобы *Env можно было сохранять в переменные VMValuer
@@ -108,6 +119,7 @@ func NewEnv() *Env {
 		lastid:       -1,
 		builtsLoaded: false,
 		Valid:        true,
+		refs:         1,
 	}
 	return m
 }
@@ -125,6 +137,7 @@ func (e *Env) NewEnv() *Env {
 				lastid:       -1,
 				builtsLoaded: ee.builtsLoaded,
 				Valid:        true,
+				refs:         1,
 			}
 
 		}
@@ -143,6 +156,7 @@ func (e *Env) NewSubEnv() *Env {
 		lastid:       -1,
 		builtsLoaded: e.builtsLoaded,
 		Valid:        true,
+		refs:         1,
 	}
 }
 
@@ -178,26 +192,16 @@ func (e *Env) NewPackage(n string) *Env {
 	}
 }
 
-// Destroy deletes current scope.
+// Destroy уменьшает счётчик ссылок и уничтожает окружение, только если
+// счётчик дошёл до нуля. Ссылка горутин, запущенных через старт в этом
+// окружении, удерживает его от раннего уничтожения (см. AddRef в binvm.go).
 func (e *Env) Destroy() {
 	if e.parent == nil {
 		return
 	}
-
-	// if e.goRunned {
-	// 	e.Lock()
-	// 	defer e.Unlock()
-	// 	e.parent.Lock()
-	// 	defer e.parent.Unlock()
-	// }
-
-	// for k, v := range e.parent.env.vals {
-	// 	if vv, ok := v.(*Env); ok {
-	// 		if vv == e {
-	// 			e.parent.env.vals[k] = nil
-	// 		}
-	// 	}
-	// }
+	if atomic.AddInt32(&e.refs, -1) != 0 {
+		return // окружение ещё удерживается (вызов функции или горутина)
+	}
 
 	if e.name != "" {
 		id := names.UniqueNames.Set(e.name)
