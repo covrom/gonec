@@ -4,7 +4,6 @@
 
 [![Gonec Logo](/extra/gonec.png)](https://github.com/covrom/gonec/releases)
 
-[![Presentation](/extra/button_ppt.png)](https://gitpitch.com/covrom/gonec)
 [![Docs](/extra/button_doc.png)](https://github.com/covrom/gonec/wiki)
 
 ## Агенты, которые умеют больше, чем говорят
